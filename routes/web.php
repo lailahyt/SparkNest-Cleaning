@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QuoteRequestController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\InboxController;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -28,8 +29,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/', fn() => redirect()->route('admin.requests.index'))->name('home');
 
-        // Halaman sementara, diganti controller sungguhan di langkah berikutnya.
-        Route::get('requests', fn() => view('admin.requests.index'))->name('requests.index');
+        Route::get('requests', [InboxController::class, 'index'])->name('requests.index');
+        Route::patch('requests/bulk-status', [InboxController::class, 'bulkStatus'])
+            ->name('requests.bulk-status');
+        Route::get('requests/{quoteRequest}', [InboxController::class, 'show'])
+            ->whereNumber('quoteRequest')->name('requests.show');
+        Route::patch('requests/{quoteRequest}/status', [InboxController::class, 'updateStatus'])
+            ->whereNumber('quoteRequest')->name('requests.status');
 
         Route::post('logout', [AdminAuthController::class, 'destroy'])->name('logout');
     });
