@@ -1,10 +1,13 @@
-@props(['title' => null])
+@props(['title' => null, 'noindex' => false])
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @if ($noindex)
+        <meta name="robots" content="noindex, nofollow">
+    @endif
     <title>{{ $title ? $title . ' | ' . config('app.name') : config('app.name') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
