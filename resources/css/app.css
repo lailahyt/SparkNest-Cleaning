@@ -15,6 +15,12 @@
 }
 
 @layer base {
+
+    html {
+        scroll-padding-top: 5rem;
+        /* sisakan ruang untuk navbar yang menempel */
+    }
+
     body {
         font-family: var(--font-body);
         color: var(--color-ink);
