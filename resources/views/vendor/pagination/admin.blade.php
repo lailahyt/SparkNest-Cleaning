@@ -11,7 +11,7 @@
                     aria-disabled="true">Previous</span>
             @else
                 <a href="{{ $paginator->previousPageUrl() }}" rel="prev"
-                    class="rounded-lg bg-white inline-flex min-h-11 items-center px-4 text-sm font-medium text-secondary ring-1 ring-black/10 hover:bg-white/60">Previous</a>
+                    class="btn-motion rounded-lg bg-white inline-flex min-h-11 items-center px-4 text-sm font-medium text-secondary ring-1 ring-black/10 hover:bg-white/60">Previous</a>
             @endif
 
             <span class="px-1 text-sm text-ink/70">Page {{ $paginator->currentPage() }} of
@@ -19,7 +19,7 @@
 
             @if ($paginator->hasMorePages())
                 <a href="{{ $paginator->nextPageUrl() }}" rel="next"
-                    class="rounded-lg bg-white inline-flex min-h-11 items-center px-4 text-sm font-medium text-secondary ring-1 ring-black/10 hover:bg-white/60">Next</a>
+                    class="btn-motion rounded-lg bg-white inline-flex min-h-11 items-center px-4 text-sm font-medium text-secondary ring-1 ring-black/10 hover:bg-white/60">Next</a>
             @else
                 <span
                     class="rounded-lg inline-flex min-h-11 items-center px-4 text-sm font-medium text-ink/40 ring-1 ring-black/10"

@@ -71,10 +71,10 @@
 
     <div class="mt-8 flex flex-wrap items-center gap-3">
         <button type="submit"
-            class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-base font-semibold text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            class="btn-motion inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-base font-semibold text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
             {{ $submit }}
         </button>
         <a href="{{ route('admin.services.index') }}"
-            class="inline-flex min-h-11 items-center px-2 text-base font-medium text-secondary hover:underline">Cancel</a>
+            class="btn-motion inline-flex min-h-11 items-center rounded-lg px-2 text-base font-medium text-secondary hover:underline">Cancel</a>
     </div>
 </form>

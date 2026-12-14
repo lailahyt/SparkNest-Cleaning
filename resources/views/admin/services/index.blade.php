@@ -4,13 +4,9 @@
 <x-layouts.admin title="Services">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-3xl">Services</h1>
-        <x-button :href="route('admin.services.create')">Add service</x-button>
+        <x-button :href="route('admin.services.create')" class="btn-motion">Add service</x-button>
     </div>
 
-    @if (session('success'))
-        <p class="mt-4 rounded-lg bg-secondary/10 px-4 py-3 text-sm font-medium text-secondary" role="status">
-            {{ session('success') }}</p>
-    @endif
 
     <p class="mt-4 text-sm text-ink/70">
         Inactive services are hidden from the home page and the quote form. Their past requests are kept.
@@ -35,7 +31,7 @@
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-2">
                     <a href="{{ route('admin.services.edit', $service) }}"
-                        class="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold text-secondary ring-1 ring-secondary/40 hover:bg-secondary/5">Edit</a>
+                        class="btn-motion inline-flex min-h-11 w-20 items-center justify-center rounded-lg text-sm font-semibold text-secondary ring-1 ring-secondary/40 hover:bg-secondary/5">Edit</a>
                     <x-admin.service-toggle :service="$service" />
                 </div>
             </li>
@@ -77,7 +73,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center justify-end gap-2">
                                 <a href="{{ route('admin.services.edit', $service) }}"
-                                    class="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold text-secondary ring-1 ring-secondary/40 hover:bg-secondary/5">Edit</a>
+                                    class="btn-motion inline-flex min-h-11 w-20 items-center justify-center rounded-lg text-sm font-semibold text-secondary ring-1 ring-secondary/40 hover:bg-secondary/5">Edit</a>
                                 <x-admin.service-toggle :service="$service" />
                             </div>
                         </td>

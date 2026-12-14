@@ -103,3 +103,29 @@ if (bulkBar) {
     update();
     window.addEventListener('pageshow', update); // browser kadang memulihkan centang saat tombol Back
 }
+// Admin: tutup pop-up pesan dengan tombol X (yang lain hilang sendiri lewat CSS).
+document.querySelectorAll('[data-toast-close]').forEach((button) => {
+    button.addEventListener('click', () => {
+        button.closest('[data-toast]').setAttribute('data-closing', '');
+    });
+});
+
+// Admin: konfirmasi sebelum keluar. Tanpa JavaScript, tombol Log out tetap langsung keluar.
+const logoutDialog = document.querySelector('[data-logout-dialog]');
+if (logoutDialog && typeof logoutDialog.showModal === 'function') {
+    document.querySelectorAll('[data-logout-form]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            logoutDialog.showModal();
+        });
+    });
+
+    logoutDialog.querySelector('[data-dialog-close]').addEventListener('click', () => logoutDialog.close());
+
+    // Klik di area gelap (di luar kotak) menutup dialog.
+    logoutDialog.addEventListener('click', (event) => {
+        if (event.target === logoutDialog) {
+            logoutDialog.close();
+        }
+    });
+}

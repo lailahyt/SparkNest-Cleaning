@@ -14,19 +14,15 @@
         </p>
     </div>
 
-    @if (session('success'))
-        <p class="mt-4 rounded-lg bg-secondary/10 px-4 py-3 text-sm font-medium text-secondary" role="status">
-            {{ session('success') }}</p>
-    @endif
     @if ($errors->any())
-        <p class="mt-4 rounded-lg bg-danger/10 px-4 py-3 text-sm font-medium text-danger" role="alert">
-            Could not update the selected requests. Please try again.
-        </p>
+        @push('toasts')
+            <x-admin.toast type="error" message="Could not update the selected requests. Please try again." />
+        @endpush
     @endif
 
     {{-- Pencarian + filter. Ponsel: bilah atas yang menempel, filter di bottom sheet. Laptop: kartu seperti sebelumnya. --}}
     <form method="GET" action="{{ route('admin.requests.index') }}" role="search" data-auto-filter
-        class="sticky top-0 z-50 -mx-4 mt-4 border-b border-black/5 bg-neutral-cream px-4 py-2 sm:-mx-6 sm:px-6
+        class="sticky top-14 z-50 -mx-4 mt-4 border-b border-black/5 bg-neutral-cream px-4 py-2 sm:-mx-6 sm:px-6
                  md:static md:z-auto md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:items-center md:gap-3 md:rounded-2xl md:border-0 md:bg-white md:p-4 md:shadow-sm md:ring-1 md:ring-black/5
                  lg:grid-cols-[2fr_1fr_1fr_auto]">
 
@@ -38,7 +34,7 @@
             </div>
 
             <button type="button" data-sheet-open aria-expanded="false" aria-controls="filter-sheet"
-                class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-4 text-base font-medium text-secondary ring-1 ring-black/10 md:hidden">
+                class="btn-motion inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-4 text-base font-medium text-secondary ring-1 ring-black/10 md:hidden">
                 Filters
                 @if ($activeFilters > 0)
                     <span
@@ -219,20 +215,20 @@
 
     {{-- Aksi massal (ponsel), di zona jempol --}}
     <form id="bulk-form" method="POST" action="{{ route('admin.requests.bulk-status') }}" data-bulk-bar
-        class="invisible fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-black/10 bg-white p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-2xl transition-[transform,visibility] duration-300 ease-out data-[show]:visible data-[show]:translate-y-0 md:hidden">
+        class="invisible fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 translate-y-full border-t border-black/10 bg-white p-3 pb-3 shadow-2xl transition-[transform,visibility] duration-300 ease-out data-[show]:visible data-[show]:translate-y-0 md:hidden">
         @csrf
         @method('PATCH')
         <div class="flex items-center justify-between pb-1">
             <p class="text-sm font-medium text-ink" aria-live="polite"><span data-bulk-count>0</span> selected</p>
             <button type="button" data-bulk-clear
-                class="min-h-11 px-2 text-sm font-medium text-secondary">Clear</button>
+                class="btn-motion min-h-11 rounded-lg px-2 text-sm font-medium text-secondary">Clear</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
             <button type="submit" name="status" value="replied"
-                class="min-h-11 rounded-lg bg-accent px-3 text-base font-semibold text-primary hover:brightness-95">Mark
+                class="btn-motion min-h-11 rounded-lg bg-accent px-3 text-base font-semibold text-primary hover:brightness-95">Mark
                 as replied</button>
             <button type="submit" name="status" value="new"
-                class="min-h-11 rounded-lg border border-secondary px-3 text-base font-semibold text-secondary">Mark as
+                class="btn-motion min-h-11 rounded-lg border border-secondary px-3 text-base font-semibold text-secondary">Mark as
                 new</button>
         </div>
     </form>

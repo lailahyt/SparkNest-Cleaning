@@ -9,10 +9,6 @@
         <span aria-hidden="true">←</span> Back to requests
     </a>
 
-    @if (session('success'))
-        <p class="mt-4 rounded-lg bg-secondary/10 px-4 py-3 text-sm font-medium text-secondary" role="status">
-            {{ session('success') }}</p>
-    @endif
 
     <div class="mt-4 max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:p-8">
         <div class="flex flex-wrap items-start justify-between gap-4">
@@ -61,7 +57,7 @@
                 <input type="hidden" name="status" value="{{ $isReplied ? 'new' : 'replied' }}">
 
                 <button type="submit" @class([
-                    'rounded-lg px-5 py-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary',
+                    'btn-motion rounded-lg px-5 py-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary',
                     'bg-accent text-primary hover:brightness-95' => !$isReplied,
                     'border border-secondary text-secondary hover:bg-secondary/5' => $isReplied,
                 ])>

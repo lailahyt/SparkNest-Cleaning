@@ -87,3 +87,81 @@
         }
     }
 }
+
+/* ---------- Gerak halaman admin (halus, hanya transform dan opacity) ---------- */
+
+/* Umpan balik tombol: sedikit terangkat saat disorot (hanya perangkat dengan kursor), sedikit mengecil saat ditekan. */
+@utility btn-motion {
+    transition: transform 150ms ease, background-color 200ms ease, color 200ms ease, filter 200ms ease;
+
+    @media (hover: hover) {
+        &:hover {
+            transform: translateY(-1px);
+        }
+    }
+
+    &:active {
+        transform: translateY(0) scale(0.97);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        visibility: hidden;
+    }
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.98);
+    }
+}
+
+/* Isi halaman admin memudar masuk. Hanya opacity, agar elemen "fixed" di dalamnya tidak terganggu. */
+.page-enter {
+    animation: fade-in 250ms ease-out;
+}
+
+/* Penanda menu aktif di bilah bawah ponsel */
+.nav-indicator {
+    animation: fade-in 300ms ease-out;
+}
+
+/* Pop-up pesan: masuk, bertahan 4 detik, lalu hilang sendiri (tanpa JavaScript). Berhenti saat disorot. */
+.toast {
+    animation: toast-in 250ms ease-out, toast-out 250ms ease-in 4s forwards;
+}
+
+.toast:hover,
+.toast:focus-within {
+    animation-play-state: paused;
+}
+
+.toast[data-closing] {
+    animation: toast-out 200ms ease-in forwards;
+}
+
+/* Dialog konfirmasi */
+.modal[open] {
+    animation: modal-in 200ms ease-out;
+}
+
+.modal[open]::backdrop {
+    animation: fade-in 200ms ease-out;
+}
