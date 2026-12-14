@@ -10,14 +10,19 @@
 
                 <nav class="flex items-center gap-2 md:flex-col md:items-stretch" aria-label="Admin">
                     <a href="{{ route('admin.requests.index') }}" @class([
-                        'rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/10',
+                        'inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-white/10',
                         'bg-white/10' => request()->routeIs('admin.requests.*'),
                     ])>Requests</a>
+
+                    <a href="{{ route('admin.services.index') }}" @class([
+                        'inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-white/10',
+                        'bg-white/10' => request()->routeIs('admin.services.*'),
+                    ])>Services</a>
 
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
                         <button type="submit"
-                            class="w-full rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-white/10">
+                            class="inline-flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-medium hover:bg-white/10">
                             Log out
                         </button>
                     </form>
