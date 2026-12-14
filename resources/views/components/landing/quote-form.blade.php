@@ -24,7 +24,7 @@
                 </span>
                 <h3 class="mt-5">Request sent</h3>
                 <p class="mt-2 text-ink/80">{{ session('success') }}</p>
-                <x-button :href="route('home') . '#quote'" variant="secondary" class="mt-6">Send another request</x-button>
+                <x-button :href="route('home', ['new' => 1]) . '#quote'" variant="secondary" class="mt-6">Send another request</x-button>
             </div>
         @else
             <form method="POST" action="{{ route('quote-requests.store') }}" novalidate
