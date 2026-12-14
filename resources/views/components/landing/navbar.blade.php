@@ -1,7 +1,10 @@
 @php
     $links = ['Services' => '#services', 'Why Us' => '#why-us', 'Reviews' => '#reviews'];
 @endphp
-<header class="sticky top-0 z-50 bg-neutral-cream shadow-sm">
+<header data-site-header class="group sticky top-0 z-50 bg-neutral-cream">
+    {{-- Bayangan tipis, muncul setelah halaman digulir (hanya opacity yang bergerak). --}}
+    <span aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-full h-3 bg-gradient-to-b from-black/[0.07] to-transparent opacity-0 transition-opacity duration-300 group-data-[scrolled]:opacity-100"></span>
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6" aria-label="Main">
         <a href="{{ route('home') }}" aria-label="SparkNest Cleaning home">
             <x-landing.logo />
@@ -10,7 +13,7 @@
         {{-- Laptop --}}
         <div class="hidden items-center gap-8 md:flex">
             @foreach ($links as $label => $href)
-                <a href="{{ $href }}" class="font-medium text-secondary hover:underline">{{ $label }}</a>
+                <a href="{{ $href }}" data-nav-link class="nav-link font-medium text-secondary hover:text-primary">{{ $label }}</a>
             @endforeach
             <x-button href="#quote">Get a Quote</x-button>
         </div>

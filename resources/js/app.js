@@ -129,3 +129,64 @@ if (logoutDialog && typeof logoutDialog.showModal === 'function') {
         }
     });
 }
+
+// Halaman depan: navbar mendapat bayangan setelah halaman mulai digulir.
+const siteHeader = document.querySelector('[data-site-header]');
+const navSentinel = document.querySelector('[data-nav-sentinel]');
+if (siteHeader && navSentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+        siteHeader.toggleAttribute('data-scrolled', !entry.isIntersecting);
+    }).observe(navSentinel);
+}
+
+// Halaman depan: garis bawah menu mengikuti bagian yang sedang dilihat.
+const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+if (navLinks.length && 'IntersectionObserver' in window) {
+    const linkById = new Map(navLinks.map((link) => [link.getAttribute('href').slice(1), link]));
+
+    const setActive = (link, active) => {
+        link.toggleAttribute('data-active', active);
+        if (active) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    };
+
+    const spy = new IntersectionObserver((entries) => {
+        // Yang keluar diproses lebih dulu, supaya yang masuk tidak ikut terhapus.
+        [...entries].sort((a, b) => a.isIntersecting - b.isIntersecting).forEach((entry) => {
+            const link = linkById.get(entry.target.id);
+            if (!link) return;
+            if (entry.isIntersecting) {
+                navLinks.forEach((other) => setActive(other, false));
+            }
+            setActive(link, entry.isIntersecting);
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' }); // garis pantau di tengah layar
+
+    linkById.forEach((_, id) => {
+        const section = document.getElementById(id);
+        if (section) spy.observe(section);
+    });
+}
+
+// Halaman depan: elemen muncul satu per satu saat digulir ke layar.
+document.documentElement.setAttribute('data-reveal-ready', '');
+const revealTargets = document.querySelectorAll('.reveal, [data-observe]');
+if ('IntersectionObserver' in window) {
+    const revealer = new IntersectionObserver((entries) => {
+        entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+            .forEach((entry, index) => {
+                entry.target.style.setProperty('--i', index); // jeda 0,1 detik per elemen yang muncul bersamaan
+                entry.target.classList.add('is-visible');
+                revealer.unobserve(entry.target);
+            });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    revealTargets.forEach((el) => revealer.observe(el));
+} else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+}

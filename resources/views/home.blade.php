@@ -1,4 +1,7 @@
 <x-layouts.app title="Get a Cleaning Quote">
+    {{-- Penanda: saat ia keluar dari layar, navbar mendapat bayangan. --}}
+    <div data-nav-sentinel class="pointer-events-none absolute inset-x-0 top-0 h-6" aria-hidden="true"></div>
+
     <x-landing.navbar />
 
     <main>

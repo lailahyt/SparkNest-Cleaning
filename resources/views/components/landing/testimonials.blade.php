@@ -28,7 +28,7 @@
 
     <div class="mt-10 grid gap-6 md:grid-cols-3">
         @foreach ($reviews as $review)
-            <figure class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+            <figure class="reveal lift flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
                 <div class="flex gap-1" role="img" aria-label="5 out of 5 stars">
                     @for ($i = 0; $i < 5; $i++)
                         <svg class="size-5 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

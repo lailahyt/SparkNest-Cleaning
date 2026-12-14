@@ -19,7 +19,7 @@
                 <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-secondary text-white">
                     <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12l4 4 10-10" />
+                        <path class="draw-check" pathLength="1" d="M5 12l4 4 10-10" />
                     </svg>
                 </span>
                 <h3 class="mt-5">Request sent</h3>
@@ -96,7 +96,7 @@
                 </div>
 
                 <button type="submit"
-                    class="mt-6 w-full rounded-lg bg-accent px-5 py-3 text-base font-semibold text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                    class="lift-btn mt-6 w-full rounded-lg bg-accent px-5 py-3 text-base font-semibold text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
                     Request My Quote
                 </button>
             </form>

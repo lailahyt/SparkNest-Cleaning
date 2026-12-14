@@ -8,6 +8,15 @@
     @if ($noindex)
         <meta name="robots" content="noindex, nofollow">
     @endif
+    {{-- Animasi muncul-saat-digulir hanya aktif bila JavaScript berjalan. Jika tidak jalan dalam 3 detik, semua isi ditampilkan. --}}
+    <script>
+        document.documentElement.classList.add('js');
+        setTimeout(function() {
+            if (!document.documentElement.hasAttribute('data-reveal-ready')) {
+                document.documentElement.classList.add('no-reveal');
+            }
+        }, 3000);
+    </script>
     <title>{{ $title ? $title . ' | ' . config('app.name') : config('app.name') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

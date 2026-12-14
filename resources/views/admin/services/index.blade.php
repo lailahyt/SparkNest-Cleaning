@@ -4,7 +4,7 @@
 <x-layouts.admin title="Services">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-3xl">Services</h1>
-        <x-button :href="route('admin.services.create')" class="btn-motion">Add service</x-button>
+        <x-button :href="route('admin.services.create')">Add service</x-button>
     </div>
 
 

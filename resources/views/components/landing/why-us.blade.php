@@ -8,13 +8,13 @@
 <x-landing.section id="why-us" class="bg-neutral-cream">
     <div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
         <x-fallback-img :src="asset('images/room.webp')" alt="A bright, freshly cleaned living room"
-            class="aspect-[4/3] w-full rounded-3xl object-cover" />
+            class="reveal aspect-[4/3] w-full rounded-3xl object-cover" />
 
         <div>
             <x-landing.heading title="Why Choose SparkNest" align="left" />
             <ul class="mt-8 space-y-6">
                 @foreach ($benefits as $benefit)
-                    <li class="flex gap-4">
+                    <li class="reveal flex gap-4">
                         <span
                             class="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-white">
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
